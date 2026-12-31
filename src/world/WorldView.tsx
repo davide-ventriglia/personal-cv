@@ -3,11 +3,11 @@ import { WorldUnavailable } from '../components/WorldUnavailable'
 import { cv } from '../data'
 import { useI18n } from '../i18n/context'
 import { useMediaQuery } from '../lib/useMediaQuery'
-import { DetailPanel } from './DetailPanel'
-import type { InteractTarget, MoveDir, RoomId, WorldLabels } from './engine/types'
+import { sameTarget, type InteractTarget, type MoveDir, type RoomId, type WorldLabels } from './engine/types'
 import { WorldEngine } from './engine/WorldEngine'
 import { ControlsLegend, DPad, InteractPrompt, MobileNotice, RoomBadge, TeleportBar } from './Hud'
-import { targetTitle } from './targets'
+import { InspectBar } from './InspectBar'
+import { roomOf, roomTargets, targetTitle } from './targets'
 
 const NOTICE_KEY = 'cv-world-notice-dismissed'
 
@@ -42,7 +42,14 @@ export default function WorldView({ onExit }: WorldViewProps) {
   const compact = touch || small
 
   const labels = useMemo<WorldLabels>(
-    () => ({ rooms: t.world.rooms, present: t.present, years: t.years }),
+    () => ({
+      rooms: t.world.rooms,
+      present: t.present,
+      years: t.years,
+      via: t.via,
+      usedIn: t.world.usedIn,
+      sections: { education: t.sections.education, certifications: t.sections.certifications, stack: t.sections.stack },
+    }),
     [t],
   )
   const latest = useRef({ locale, labels })
@@ -58,7 +65,12 @@ export default function WorldView({ onExit }: WorldViewProps) {
     const engine = new WorldEngine(container, {
       cv,
       ...latest.current,
-      callbacks: { onRoomChange: setRoom, onFocusChange: setFocus, onInteract: setOpen },
+      callbacks: {
+        onRoomChange: setRoom,
+        onFocusChange: setFocus,
+        onInteract: setOpen,
+        onDismiss: () => setOpen(null),
+      },
     })
     engineRef.current = engine
     return () => {
@@ -67,8 +79,9 @@ export default function WorldView({ onExit }: WorldViewProps) {
     }
   }, [supported])
 
-  // Freeze avatar controls while the detail panel is open.
+  // Zoom onto the opened object's board and freeze avatar controls meanwhile.
   useEffect(() => {
+    engineRef.current?.inspect(open)
     engineRef.current?.setInputEnabled(open === null)
   }, [open])
 
@@ -76,6 +89,12 @@ export default function WorldView({ onExit }: WorldViewProps) {
     setOpen(null)
     rootRef.current?.focus()
   }, [])
+
+  // Previous / next object in the same room as the inspected one.
+  const siblings = useMemo(() => (open ? roomTargets(cv, roomOf(open)) : []), [open])
+  const index = siblings.findIndex((s) => sameTarget(s, open))
+  const goPrev = useCallback(() => setOpen(siblings[index - 1] ?? null), [siblings, index])
+  const goNext = useCallback(() => setOpen(siblings[index + 1] ?? null), [siblings, index])
 
   const teleport = useCallback((target: RoomId) => {
     setOpen(null)
@@ -111,13 +130,13 @@ export default function WorldView({ onExit }: WorldViewProps) {
         </div>
       </div>
 
-      {!compact && (
+      {!compact && !open && (
         <div className="absolute bottom-3 left-3">
           <ControlsLegend />
         </div>
       )}
 
-      {compact && (
+      {compact && !open && (
         <div className="absolute bottom-4 left-4">
           <DPad onInput={virtualInput} />
         </div>
@@ -131,7 +150,14 @@ export default function WorldView({ onExit }: WorldViewProps) {
         </div>
       )}
 
-      {open && <DetailPanel target={open} onClose={closePanel} />}
+      {open && (
+        <InspectBar
+          target={open}
+          onClose={closePanel}
+          onPrev={index > 0 ? goPrev : undefined}
+          onNext={index >= 0 && index < siblings.length - 1 ? goNext : undefined}
+        />
+      )}
     </div>
   )
 }

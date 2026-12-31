@@ -21,7 +21,8 @@ The schema is defined in [`src/types/cv.ts`](src/types/cv.ts) and validated at s
 - Dates use `YYYY-MM`; `"end": null` means "present".
 - `skills[].skills[].level` is an integer from 1 to 5.
 - `profile.socials[].kind` is one of `github`, `linkedin`, `website`, `x`, `other`.
-- Technology tags (`experiences[].tags`, `projects[].stack`) feed the Classic View filter; skill names matching a tag become clickable.
+- `clients[]` lists the customers you worked for; `experienceId` (optional) must match an `experiences[].id` and shows "via <company>".
+- Technology tags (`experiences[].tags`, `projects[].stack`, `clients[].tags`) feed the Classic View filter; skill names matching a tag become clickable.
 
 Interface labels (buttons, section titles) live in [`src/i18n/ui.ts`](src/i18n/ui.ts).
 
@@ -45,10 +46,13 @@ Dedicated `@media print` styles hide the navigation and filter and lay the CV ou
 The world is generated procedurally from `cv.json` (no external models): a central **Hub** with the
 welcome monolith (profile, bio, contacts, education, certifications), the **Experience** room with one
 terminal per job in chronological order, the **Skill Lab** with one platform per skill category
-(block height = level) and the **Project Gallery** with one pedestal per project. Room sizes grow with the data.
+(block height = level), the **Project Gallery** with one pedestal per project and the **Client Gallery**
+with one easel per client (procedural logo from the name). Room sizes grow with the data.
 
 - Move with **WASD / arrows** (Shift to run), zoom with the mouse wheel.
-- Walk close to an object and press **E**, or click/tap any object, to open its details panel.
+- Walk close to an object and press **E**, or click/tap it: the camera zooms onto its in-world board, which
+  is redrawn with the full details. Use **← / →** (or the arrows in the bottom bar) to browse the other objects
+  in the room, and **Esc** or a click outside the board to go back.
 - Use **Quick teleport** (top right) to jump between rooms.
 - On touch devices and small screens an on-screen arrow pad replaces the keyboard.
 

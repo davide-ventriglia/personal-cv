@@ -40,17 +40,20 @@ export const ROOM_COLORS: Record<RoomId, number> = {
   experience: 0xf59e0b,
   skills: 0x8b5cf6,
   projects: 0x0ea5e9,
+  clients: 0xf43f5e,
 }
 
 export const EXPERIENCE_SPACING = 4.5
 export const SKILL_CELL = 8
 export const PROJECT_SPACING = { x: 5, z: 5.5 }
+export const CLIENT_SPACING = { x: 5, z: 5.5 }
 
 export function skillGrid(count: number) {
   const cols = Math.max(1, Math.ceil(Math.sqrt(count)))
   return { cols, rows: Math.max(1, Math.ceil(count / cols)) }
 }
 
+/** Grid used by both galleries (projects and clients): up to 4 items per row. */
 export function projectGrid(count: number) {
   const cols = Math.min(4, Math.max(1, count))
   return { cols, rows: Math.max(1, Math.ceil(count / cols)) }
@@ -58,7 +61,8 @@ export function projectGrid(count: number) {
 
 /**
  * Procedural map: a central hub with the experience room to the west, the skill lab
- * to the east and the project gallery to the north. Room sizes grow with the CV data.
+ * to the east, the project gallery to the north and the client gallery to the south.
+ * Room sizes grow with the CV data.
  */
 export function computeLayout(cv: CVData): WorldLayout {
   const hub: Rect = { x: 0, z: 0, w: 16, d: 16 }
@@ -77,20 +81,27 @@ export function computeLayout(cv: CVData): WorldLayout {
   const prD = Math.max(12, pg.rows * PROJECT_SPACING.z + 5)
   const projects: Rect = { x: 0, z: -(hub.d / 2 + CORRIDOR_LENGTH + prD / 2), w: prW, d: prD }
 
+  const cg = projectGrid(cv.clients.length)
+  const clW = Math.max(14, cg.cols * CLIENT_SPACING.x + 4)
+  const clD = Math.max(12, cg.rows * CLIENT_SPACING.z + 5)
+  const clients: Rect = { x: 0, z: hub.d / 2 + CORRIDOR_LENGTH + clD / 2, w: clW, d: clD }
+
   const half = CORRIDOR_LENGTH / 2
   return {
     rooms: {
-      hub: { id: 'hub', rect: hub, color: ROOM_COLORS.hub, doors: ['west', 'east', 'north'] },
+      hub: { id: 'hub', rect: hub, color: ROOM_COLORS.hub, doors: ['west', 'east', 'north', 'south'] },
       experience: { id: 'experience', rect: experience, color: ROOM_COLORS.experience, doors: ['east'] },
       skills: { id: 'skills', rect: skills, color: ROOM_COLORS.skills, doors: ['west'] },
       projects: { id: 'projects', rect: projects, color: ROOM_COLORS.projects, doors: ['south'] },
+      clients: { id: 'clients', rect: clients, color: ROOM_COLORS.clients, doors: ['north'] },
     },
     corridors: [
       { axis: 'x', rect: { x: -(hub.w / 2 + half), z: 0, w: CORRIDOR_LENGTH, d: CORRIDOR_WIDTH } },
       { axis: 'x', rect: { x: hub.w / 2 + half, z: 0, w: CORRIDOR_LENGTH, d: CORRIDOR_WIDTH } },
       { axis: 'z', rect: { x: 0, z: -(hub.d / 2 + half), w: CORRIDOR_WIDTH, d: CORRIDOR_LENGTH } },
+      { axis: 'z', rect: { x: 0, z: hub.d / 2 + half, w: CORRIDOR_WIDTH, d: CORRIDOR_LENGTH } },
     ],
-    spawn: { x: 0, z: 3 },
+    spawn: { x: 0, z: 2.5 },
   }
 }
 

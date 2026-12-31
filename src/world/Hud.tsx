@@ -6,6 +6,7 @@ import {
   Briefcase,
   FlaskConical,
   FolderGit2,
+  Handshake,
   House,
   Keyboard,
   MapPin,
@@ -27,6 +28,7 @@ const ROOM_ICONS: Record<RoomId, LucideIcon> = {
   experience: Briefcase,
   skills: FlaskConical,
   projects: FolderGit2,
+  clients: Handshake,
 }
 
 export function RoomBadge({ room }: { room: RoomId }) {
@@ -44,7 +46,7 @@ export function TeleportBar({ room, onTeleport }: { room: RoomId; onTeleport: (r
   const { t } = useI18n()
   return (
     <nav aria-label={t.world.teleport} className={`${panel} p-1.5`}>
-      <p className="hidden px-2 pt-1 pb-1.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase lg:block">
+      <p className="hidden px-2 pt-1 pb-1.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase xl:block">
         {t.world.teleport}
       </p>
       <ul className="flex flex-col gap-1 lg:flex-row">
@@ -63,7 +65,7 @@ export function TeleportBar({ room, onTeleport }: { room: RoomId; onTeleport: (r
                 }`}
               >
                 <Icon className="size-4 shrink-0" style={{ color: roomColor(id) }} aria-hidden="true" />
-                <span className="max-lg:sr-only">{t.world.rooms[id]}</span>
+                <span className="max-xl:sr-only">{t.world.rooms[id]}</span>
               </button>
             </li>
           )

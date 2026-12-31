@@ -1,250 +1,214 @@
 {
   "profile": {
-    "name": "Alex Moretti",
+    "name": "Davide Ventriglia",
     "role": {
-      "it": "Senior Full-Stack Engineer",
-      "en": "Senior Full-Stack Engineer"
+      "it": "Freelance Software Engineer",
+      "en": "Freelance Software Engineer"
     },
     "bio": {
-      "it": "Ingegnere software con 8+ anni di esperienza nella progettazione di prodotti web scalabili. Mi muovo con naturalezza tra frontend in React/TypeScript, servizi backend in Node.js e Go e infrastruttura cloud. Amo i design system, la developer experience e i team che rilasciano spesso.",
-      "en": "Software engineer with 8+ years of experience building scalable web products. Comfortable across React/TypeScript frontends, Node.js and Go backend services and cloud infrastructure. I care about design systems, developer experience and teams that ship often."
+      "it": "Ingegnere informatico freelance specializzato in Java e Spring Boot, con esperienza approfondita in ambienti cloud AWS, Azure e GCP. Collaboro con i clienti per progettare architetture cloud scalabili e applicazioni web robuste, su misura per le loro esigenze. Sono appassionato di soluzioni di alta qualità, ottimizzazione delle performance e best practice DevOps per rilasci fluidi, sempre con l'obiettivo di creare valore e portare ogni progetto al successo. Italiano madrelingua, inglese B2.",
+      "en": "Freelance software engineer specialised in Java and Spring Boot, with in-depth experience in AWS, Azure and GCP cloud environments. I work with clients to design scalable cloud architectures and robust web applications tailored to their needs. I am passionate about high-quality solutions, performance optimisation and DevOps best practices for smooth releases, always focused on creating value and making every project a success. Native Italian speaker, English B2."
     },
     "location": {
-      "it": "Milano, Italia · Remoto",
-      "en": "Milan, Italy · Remote"
+      "it": "Torino, Italia",
+      "en": "Turin, Italy"
     },
-    "email": "alex.moretti@example.com",
+    "email": "davideventriglia@msn.com",
     "socials": [
-      { "kind": "github", "label": "github.com/alexmoretti", "url": "https://github.com/alexmoretti" },
-      { "kind": "linkedin", "label": "linkedin.com/in/alexmoretti", "url": "https://www.linkedin.com/in/alexmoretti" },
-      { "kind": "website", "label": "alexmoretti.dev", "url": "https://alexmoretti.dev" }
+      { "kind": "linkedin", "label": "linkedin.com/in/davide-ventriglia", "url": "https://www.linkedin.com/in/davide-ventriglia/" },
+      { "kind": "github", "label": "github.com/davide-ventriglia", "url": "https://github.com/davide-ventriglia" }
     ]
   },
   "experiences": [
     {
-      "id": "nimbus",
-      "company": "Nimbus Payments",
-      "role": { "it": "Senior Full-Stack Engineer", "en": "Senior Full-Stack Engineer" },
-      "location": { "it": "Milano · Ibrido", "en": "Milan · Hybrid" },
-      "period": { "start": "2022-03", "end": null },
+      "id": "freelance",
+      "company": "Freelance",
+      "role": { "it": "Software Engineer", "en": "Software Engineer" },
+      "location": { "it": "Torino, Italia", "en": "Turin, Italy" },
+      "period": { "start": "2024-07", "end": null },
       "description": {
-        "it": "Guido lo sviluppo della dashboard merchant e delle API di riconciliazione per una fintech B2B con oltre 12.000 clienti attivi.",
-        "en": "Leading development of the merchant dashboard and reconciliation APIs for a B2B fintech serving 12,000+ active customers."
+        "it": "Collaboro con i clienti per progettare e implementare architetture cloud scalabili e applicazioni web robuste, su misura per le loro esigenze.",
+        "en": "I work with clients to design and implement scalable cloud architectures and robust web applications tailored to their needs."
       },
       "highlights": {
         "it": [
-          "Migrata la dashboard da una SPA legacy a React + TypeScript, riducendo il tempo di caricamento del 45%.",
-          "Progettato un servizio di riconciliazione in Go che elabora 3M+ transazioni al giorno.",
-          "Introdotto un design system condiviso usato da 4 team prodotto."
+          "Sviluppo di applicazioni backend e web in Java e Spring Boot.",
+          "Progettazione di architetture cloud su AWS, Azure e GCP.",
+          "Ottimizzazione delle performance e adozione di best practice DevOps per rilasci fluidi."
         ],
         "en": [
-          "Migrated the dashboard from a legacy SPA to React + TypeScript, cutting load time by 45%.",
-          "Designed a Go reconciliation service processing 3M+ transactions per day.",
-          "Introduced a shared design system adopted by 4 product teams."
+          "Building backend and web applications with Java and Spring Boot.",
+          "Designing cloud architectures on AWS, Azure and GCP.",
+          "Optimising performance and applying DevOps best practices for smooth releases."
         ]
       },
-      "tags": ["TypeScript", "React", "Go", "PostgreSQL", "Kubernetes", "AWS"]
+      "tags": ["Java", "Spring Boot", "AWS", "Azure", "GCP"]
     },
     {
-      "id": "orbital",
-      "company": "Orbital Labs",
-      "role": { "it": "Full-Stack Developer", "en": "Full-Stack Developer" },
-      "location": { "it": "Torino · Remoto", "en": "Turin · Remote" },
-      "period": { "start": "2019-06", "end": "2022-02" },
+      "id": "vento",
+      "company": "Vento S.r.l.",
+      "role": { "it": "Founder in Residence", "en": "Founder in Residence" },
+      "location": { "it": "Torino, Italia", "en": "Turin, Italy" },
+      "period": { "start": "2024-01", "end": "2024-06" },
       "description": {
-        "it": "Sviluppo di una piattaforma SaaS di monitoraggio IoT per l'industria manifatturiera, dal firmware gateway alla UI real-time.",
-        "en": "Built an IoT monitoring SaaS platform for manufacturing, from gateway integrations to the real-time UI."
+        "it": "Programma di Venture Building di Vento (Exor) dedicato alla creazione e validazione di nuove startup.",
+        "en": "Vento (Exor) venture building programme focused on creating and validating new startups."
       },
       "highlights": {
         "it": [
-          "Realizzate dashboard real-time con WebSocket e visualizzazioni WebGL per migliaia di sensori.",
-          "Containerizzati 20+ microservizi con Docker e pipeline CI/CD su GitHub Actions.",
-          "Ridotti i costi cloud del 30% con autoscaling e ottimizzazione delle query."
+          "Selezionato tra oltre 700 candidati per partecipare al programma di Venture Building di Vento (Exor).",
+          "Validato l'idea della startup attraverso interviste con potenziali clienti e stakeholder.",
+          "Sviluppati tre MVP in tre settimane utilizzando Flutter, Supabase e Firebase."
         ],
         "en": [
-          "Delivered real-time dashboards with WebSockets and WebGL visualisations for thousands of sensors.",
-          "Containerised 20+ microservices with Docker and GitHub Actions CI/CD pipelines.",
-          "Reduced cloud costs by 30% through autoscaling and query optimisation."
+          "Selected among 700+ applicants to join the Vento (Exor) venture building programme.",
+          "Validated the startup idea through interviews with potential customers and stakeholders.",
+          "Built three MVPs in three weeks using Flutter, Supabase and Firebase."
         ]
       },
-      "tags": ["TypeScript", "Node.js", "Docker", "Three.js", "MongoDB", "GitHub Actions"]
+      "tags": ["Flutter", "Supabase", "Firebase"]
     },
     {
-      "id": "pixelforge",
-      "company": "PixelForge Studio",
-      "role": { "it": "Frontend Developer", "en": "Frontend Developer" },
-      "location": { "it": "Bologna", "en": "Bologna" },
-      "period": { "start": "2017-09", "end": "2019-05" },
+      "id": "reply",
+      "company": "Reply S.p.A.",
+      "role": { "it": "Software Engineer", "en": "Software Engineer" },
+      "location": { "it": "Milano, Italia", "en": "Milan, Italy" },
+      "period": { "start": "2020-05", "end": "2022-09" },
       "description": {
-        "it": "Agenzia digitale: siti e web app per clienti retail ed editoriali, con forte attenzione a performance e accessibilità.",
-        "en": "Digital agency: websites and web apps for retail and publishing clients, with a strong focus on performance and accessibility."
+        "it": "Progettazione e sviluppo di piattaforme cloud e backend per clienti di diversi settori: IoT, Energia, Telco, Assicurazioni e Gaming.",
+        "en": "Designed and built cloud and backend platforms for clients across several industries: IoT, Energy, Telco, Insurance and Gaming."
       },
       "highlights": {
         "it": [
-          "Sviluppate 15+ web app responsive in React e Vue.",
-          "Portato il punteggio Lighthouse medio dei progetti da 62 a 95.",
-          "Introdotti test end-to-end con Cypress nel flusso di consegna."
+          "Ridotto i costi di una piattaforma cloud da 200k $ a 15k $ al mese ridisegnandone e ottimizzandone l'architettura, mantenendo lo stesso livello di prestazioni.",
+          "Sviluppato 20 moduli Terraform per automatizzare la creazione e la gestione di oltre 800 risorse cloud su AWS.",
+          "Guidato un team Backend di 5 persone e contribuito al rilascio di una piattaforma destinata a servire milioni di utenti.",
+          "Scritto e revisionato più di 50 microservizi utilizzando Java e Spring Boot.",
+          "Gestito oltre 10 progetti tra POC (Proof of Concept), sviluppo di nuovi applicativi e application management."
         ],
         "en": [
-          "Shipped 15+ responsive web apps in React and Vue.",
-          "Raised the average Lighthouse score of client projects from 62 to 95.",
-          "Introduced Cypress end-to-end testing into the delivery workflow."
+          "Cut a cloud platform's costs from $200k to $15k per month by redesigning and optimising its architecture, with the same level of performance.",
+          "Built 20 Terraform modules to automate the provisioning and management of 800+ cloud resources on AWS.",
+          "Led a 5-person backend team and contributed to the launch of a platform designed to serve millions of users.",
+          "Wrote and reviewed 50+ microservices using Java and Spring Boot.",
+          "Managed 10+ projects spanning POCs (Proofs of Concept), new application development and application management."
         ]
       },
-      "tags": ["JavaScript", "React", "Vue", "Sass", "Cypress"]
+      "tags": ["Java", "Spring Boot", "AWS", "Terraform"]
     },
     {
-      "id": "unibo-lab",
-      "company": "Università di Bologna — Dip. Informatica",
-      "role": { "it": "Research Assistant", "en": "Research Assistant" },
-      "location": { "it": "Bologna", "en": "Bologna" },
-      "period": { "start": "2016-10", "end": "2017-08" },
+      "id": "sync-lab",
+      "company": "Sync Lab S.r.l.",
+      "role": { "it": "Software Engineer", "en": "Software Engineer" },
+      "location": { "it": "Roma, Italia", "en": "Rome, Italy" },
+      "period": { "start": "2018-10", "end": "2020-05" },
       "description": {
-        "it": "Assistente di ricerca nel laboratorio di sistemi distribuiti, con focus su strumenti di analisi dei dati.",
-        "en": "Research assistant in the distributed systems lab, focusing on data analysis tooling."
+        "it": "Sviluppo di servizi di integrazione enterprise per diversi clienti, lavorando con team differenti.",
+        "en": "Built enterprise integration services for multiple clients, working with different teams."
       },
       "highlights": {
         "it": [
-          "Sviluppata una pipeline Python per l'analisi di log di cluster su larga scala.",
-          "Co-autore di un paper presentato a una conferenza internazionale."
+          "Sviluppato numerosi microservizi SOAP e REST utilizzando Java e framework di integrazione come TIBCO BW6, Apache Camel e JBoss Fuse.",
+          "Gestito il lavoro su più di 5 progetti diversi, per diversi clienti con team differenti."
         ],
         "en": [
-          "Built a Python pipeline for analysing large-scale cluster logs.",
-          "Co-authored a paper presented at an international conference."
+          "Developed many SOAP and REST microservices using Java and integration frameworks such as TIBCO BW6, Apache Camel and JBoss Fuse.",
+          "Managed work on 5+ different projects for multiple clients with different teams."
         ]
       },
-      "tags": ["Python", "Docker", "PostgreSQL"]
+      "tags": ["Java", "TIBCO BW6", "Apache Camel", "JBoss Fuse"]
     }
   ],
   "skills": [
     {
-      "id": "frontend",
-      "name": { "it": "Frontend", "en": "Frontend" },
+      "id": "programming",
+      "name": { "it": "Programmazione", "en": "Programming" },
       "skills": [
-        { "name": "TypeScript", "level": 5, "years": 7 },
-        { "name": "React", "level": 5, "years": 7 },
-        { "name": "Vue", "level": 3, "years": 2 },
-        { "name": "Three.js", "level": 3, "years": 3 },
-        { "name": "Tailwind CSS", "level": 4, "years": 4 }
+        { "name": "Java", "level": 5, "years": 6 },
+        { "name": "Spring Boot", "level": 5, "years": 5 },
+        { "name": "Python", "level": 3, "years": 3 },
+        { "name": "SQL", "level": 4, "years": 6 },
+        { "name": "NoSQL", "level": 3, "years": 4 },
+        { "name": "Bash", "level": 3, "years": 5 },
+        { "name": "Git", "level": 4, "years": 7 }
       ]
     },
     {
-      "id": "backend",
-      "name": { "it": "Backend", "en": "Backend" },
+      "id": "gamedev",
+      "name": { "it": "Game Development", "en": "Game Development" },
       "skills": [
-        { "name": "Node.js", "level": 5, "years": 6 },
-        { "name": "Go", "level": 4, "years": 3 },
-        { "name": "Python", "level": 3, "years": 4 },
-        { "name": "PostgreSQL", "level": 4, "years": 6 },
-        { "name": "MongoDB", "level": 3, "years": 3 }
+        { "name": "Unity", "level": 3, "years": 1 },
+        { "name": "Unreal Engine", "level": 2, "years": 1 },
+        { "name": "C#", "level": 3, "years": 1 },
+        { "name": "C++", "level": 2, "years": 1 }
       ]
     },
     {
       "id": "devops",
-      "name": { "it": "Cloud & DevOps", "en": "Cloud & DevOps" },
+      "name": { "it": "DevOps", "en": "DevOps" },
       "skills": [
-        { "name": "Docker", "level": 5, "years": 6 },
-        { "name": "Kubernetes", "level": 4, "years": 3 },
-        { "name": "AWS", "level": 4, "years": 4 },
-        { "name": "GitHub Actions", "level": 4, "years": 4 },
-        { "name": "Terraform", "level": 3, "years": 2 }
+        { "name": "Docker", "level": 4, "years": 5 },
+        { "name": "Kubernetes", "level": 3, "years": 4 },
+        { "name": "Terraform", "level": 4, "years": 4 },
+        { "name": "GitHub Actions", "level": 4, "years": 3 },
+        { "name": "Jenkins", "level": 3, "years": 3 },
+        { "name": "Azure DevOps", "level": 3, "years": 2 }
       ]
     },
     {
-      "id": "practices",
-      "name": { "it": "Metodologie", "en": "Practices" },
+      "id": "cloud",
+      "name": { "it": "Cloud", "en": "Cloud" },
       "skills": [
-        { "name": "Design Systems", "level": 4, "years": 4 },
-        { "name": "Testing (Vitest, Cypress)", "level": 4, "years": 5 },
-        { "name": "Agile / Scrum", "level": 4, "years": 7 },
-        { "name": "Mentoring", "level": 4, "years": 3 }
+        { "name": "AWS", "level": 4, "years": 5 },
+        { "name": "Azure", "level": 3, "years": 3 },
+        { "name": "GCP", "level": 2, "years": 2 }
+      ]
+    },
+    {
+      "id": "soft",
+      "name": { "it": "Soft Skill", "en": "Soft Skills" },
+      "skills": [
+        { "name": "Communication", "level": 4, "years": 7 },
+        { "name": "Time Management", "level": 4, "years": 7 },
+        { "name": "Leadership", "level": 4, "years": 3 },
+        { "name": "Mentorship", "level": 4, "years": 3 }
       ]
     }
   ],
   "projects": [
     {
-      "id": "ledgerlite",
-      "title": "LedgerLite",
+      "id": "dbga-hyper-casual",
+      "title": "Hyper-Casual Game · DBGA",
       "year": 2024,
       "description": {
-        "it": "Libreria open source per la riconciliazione di estratti conto, con parser pluggabili e CLI. 1.2k stelle su GitHub.",
-        "en": "Open-source library for bank statement reconciliation with pluggable parsers and a CLI. 1.2k GitHub stars."
+        "it": "Digital Bros Game Academy (set 2023 – ott 2024), come Game Programmer: gioco iper-casual per PC e mobile realizzato con Unity, in collaborazione con Game Designer, Game Programmer e 3D Artist.",
+        "en": "Digital Bros Game Academy (Sep 2023 – Oct 2024), as Game Programmer: a hyper-casual game for PC and mobile built with Unity, in collaboration with Game Designers, Game Programmers and 3D Artists."
       },
-      "stack": ["Go", "PostgreSQL", "Docker", "GitHub Actions"],
-      "repoUrl": "https://github.com/alexmoretti/ledgerlite"
+      "stack": ["Unity", "C#"]
     },
     {
-      "id": "voxel-city",
-      "title": "Voxel City",
-      "year": 2023,
+      "id": "dbga-survival-horror",
+      "title": "Survival Horror Game · DBGA",
+      "year": 2024,
       "description": {
-        "it": "Generatore procedurale di città voxel nel browser, con illuminazione dinamica ed esportazione in glTF.",
-        "en": "In-browser procedural voxel city generator with dynamic lighting and glTF export."
+        "it": "Digital Bros Game Academy (set 2023 – ott 2024), come Game Programmer: gioco survival horror per PC realizzato con Unreal Engine, in collaborazione con Game Designer, Game Programmer e 3D Artist.",
+        "en": "Digital Bros Game Academy (Sep 2023 – Oct 2024), as Game Programmer: a survival horror game for PC built with Unreal Engine, in collaboration with Game Designers, Game Programmers and 3D Artists."
       },
-      "stack": ["TypeScript", "Three.js", "Vite", "Web Workers"],
-      "repoUrl": "https://github.com/alexmoretti/voxel-city",
-      "demoUrl": "https://alexmoretti.dev/voxel-city"
-    },
-    {
-      "id": "kubepulse",
-      "title": "KubePulse",
-      "year": 2022,
-      "description": {
-        "it": "Dashboard leggera per monitorare lo stato di cluster Kubernetes multi-tenant, con alert su Slack.",
-        "en": "Lightweight dashboard to monitor multi-tenant Kubernetes clusters, with Slack alerting."
-      },
-      "stack": ["React", "TypeScript", "Node.js", "Kubernetes"],
-      "repoUrl": "https://github.com/alexmoretti/kubepulse"
-    },
-    {
-      "id": "readable",
-      "title": "Readable",
-      "year": 2021,
-      "description": {
-        "it": "Estensione browser che semplifica le pagine web per la lettura con dislessia, usata da 8.000+ utenti.",
-        "en": "Browser extension that simplifies web pages for dyslexic readers, used by 8,000+ people."
-      },
-      "stack": ["TypeScript", "React", "Tailwind CSS"],
-      "demoUrl": "https://alexmoretti.dev/readable"
+      "stack": ["Unreal Engine", "C++", "Blueprints"]
     }
   ],
+  "clients": [],
   "education": [
     {
-      "id": "msc",
-      "institution": "Università di Bologna",
-      "degree": { "it": "Laurea Magistrale in Informatica", "en": "MSc in Computer Science" },
-      "period": { "start": "2014-09", "end": "2016-10" },
+      "id": "univpm",
+      "institution": "Università Politecnica delle Marche",
+      "degree": { "it": "Laurea in Ingegneria Informatica", "en": "Degree in Computer Engineering" },
+      "period": { "start": "2012-09", "end": "2020-02" },
       "description": {
-        "it": "Tesi sui sistemi distribuiti fault-tolerant. 110/110 e lode.",
-        "en": "Thesis on fault-tolerant distributed systems. 110/110 cum laude."
+        "it": "Ancona. Voto finale 102/110.",
+        "en": "Ancona, Italy. Final grade 102/110."
       }
-    },
-    {
-      "id": "bsc",
-      "institution": "Università di Bologna",
-      "degree": { "it": "Laurea Triennale in Informatica", "en": "BSc in Computer Science" },
-      "period": { "start": "2011-09", "end": "2014-07" }
     }
   ],
-  "certifications": [
-    {
-      "id": "aws-saa",
-      "name": "AWS Certified Solutions Architect – Associate",
-      "issuer": "Amazon Web Services",
-      "date": "2023-05",
-      "url": "https://aws.amazon.com/certification/"
-    },
-    {
-      "id": "cka",
-      "name": "Certified Kubernetes Administrator (CKA)",
-      "issuer": "CNCF",
-      "date": "2022-11"
-    },
-    {
-      "id": "pro-scrum",
-      "name": "Professional Scrum Master I",
-      "issuer": "Scrum.org",
-      "date": "2020-02"
-    }
-  ]
+  "certifications": []
 }

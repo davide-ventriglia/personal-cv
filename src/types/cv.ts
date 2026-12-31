@@ -81,11 +81,25 @@ export interface Certification {
   url?: string
 }
 
+/** A customer the CV owner worked for, optionally through one of the `experiences`. */
+export interface Client {
+  id: string
+  name: string
+  industry: LocalizedString
+  period: Period
+  /** `id` of the experience (employer) through which the collaboration happened. */
+  experienceId?: string
+  description: LocalizedString
+  tags: string[]
+  url?: string
+}
+
 export interface CVData {
   profile: Profile
   experiences: Experience[]
   skills: SkillCategory[]
   projects: Project[]
+  clients: Client[]
   education: Education[]
   certifications: Certification[]
 }

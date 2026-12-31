@@ -3,6 +3,7 @@ import {
   LOCALES,
   SOCIAL_KINDS,
   type Certification,
+  type Client,
   type CVData,
   type Education,
   type Experience,
@@ -155,16 +156,37 @@ function certification(v: unknown, path: string): Certification {
   }
 }
 
+function client(v: unknown, path: string): Client {
+  const o = obj(v, path)
+  return {
+    id: str(o.id, `${path}.id`),
+    name: str(o.name, `${path}.name`),
+    industry: localized(o.industry, `${path}.industry`),
+    period: period(o.period, `${path}.period`),
+    experienceId: optStr(o.experienceId, `${path}.experienceId`),
+    description: localized(o.description, `${path}.description`),
+    tags: arr(o.tags, `${path}.tags`, str),
+    url: optStr(o.url, `${path}.url`),
+  }
+}
+
 export function parseCV(input: unknown): CVData {
   const o = obj(input, '$')
-  return {
+  const data: CVData = {
     profile: profile(o.profile, 'profile'),
     experiences: arr(o.experiences, 'experiences', experience),
     skills: arr(o.skills, 'skills', skillCategory),
     projects: arr(o.projects, 'projects', project),
+    clients: o.clients === undefined ? [] : arr(o.clients, 'clients', client),
     education: arr(o.education, 'education', education),
     certifications: arr(o.certifications, 'certifications', certification),
   }
+  data.clients.forEach((c, i) => {
+    if (c.experienceId && !data.experiences.some((e) => e.id === c.experienceId)) {
+      throw new CVValidationError(`clients[${i}].experienceId`, 'the id of an entry in "experiences"')
+    }
+  })
+  return data
 }
 
 export const cv: CVData = parseCV(raw)

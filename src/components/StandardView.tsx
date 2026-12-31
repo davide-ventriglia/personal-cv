@@ -1,8 +1,9 @@
-import { Award, Briefcase, FolderGit2, GraduationCap, User, Wrench } from 'lucide-react'
+import { Award, Briefcase, FolderGit2, GraduationCap, Handshake, User, Wrench } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { cv } from '../data'
 import { useI18n } from '../i18n/context'
-import { collectTags, hasTag, normalizeTag, sortExperiencesDesc } from '../lib/cv'
+import { collectTags, hasTag, normalizeTag, sortClientsDesc, sortExperiencesDesc } from '../lib/cv'
+import { ClientCard } from './ClientCard'
 import { CertificationList, EducationList } from './EducationList'
 import { ExperienceCard } from './ExperienceCard'
 import { ProfileHeader } from './ProfileHeader'
@@ -19,6 +20,7 @@ export default function StandardView() {
   const tagNames = useMemo(() => tags.map((x) => x.tag), [tags])
   const experiences = useMemo(() => sortExperiencesDesc(cv.experiences), [])
   const projects = useMemo(() => [...cv.projects].sort((a, b) => b.year - a.year), [])
+  const clients = useMemo(() => sortClientsDesc(cv.clients), [])
 
   const toggleTag = (tag: string) =>
     setActiveTag((cur) => (cur && normalizeTag(cur) === normalizeTag(tag) ? null : tag))
@@ -28,6 +30,7 @@ export default function StandardView() {
         activeTag,
         experiences.filter((e) => hasTag(e.tags, activeTag)).length,
         projects.filter((p) => hasTag(p.stack, activeTag)).length,
+        clients.filter((c) => hasTag(c.tags, activeTag)).length,
       )
     : null
 
@@ -66,6 +69,16 @@ export default function StandardView() {
               ))}
             </div>
           </Section>
+
+          {clients.length > 0 && (
+            <Section id="clients" title={t.sections.clients} icon={Handshake}>
+              <div className="grid gap-4 sm:grid-cols-2 print:grid-cols-1 print:gap-0">
+                {clients.map((c) => (
+                  <ClientCard key={c.id} client={c} activeTag={activeTag} onTagSelect={toggleTag} />
+                ))}
+              </div>
+            </Section>
+          )}
         </main>
 
         <aside className="min-w-0 space-y-8 print:space-y-5">

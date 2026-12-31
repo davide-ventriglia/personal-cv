@@ -1,4 +1,4 @@
-import type { CVData, Experience, Locale, Period } from '../types/cv'
+import type { Client, CVData, Experience, Locale, Period } from '../types/cv'
 
 const intlLocale: Record<Locale, string> = { it: 'it-IT', en: 'en-GB' }
 
@@ -23,6 +23,11 @@ export function sortExperiencesAsc(experiences: Experience[]): Experience[] {
   return [...experiences].sort((a, b) => a.period.start.localeCompare(b.period.start))
 }
 
+/** Most recent collaboration first. */
+export function sortClientsDesc(clients: Client[]): Client[] {
+  return [...clients].sort((a, b) => b.period.start.localeCompare(a.period.start))
+}
+
 export const normalizeTag = (tag: string) => tag.trim().toLowerCase()
 
 export function hasTag(tags: string[], tag: string | null): boolean {
@@ -36,10 +41,10 @@ export interface TagCount {
   count: number
 }
 
-/** Every technology tag used by experiences and projects, most used first. */
+/** Every technology tag used by experiences, projects and clients, most used first. */
 export function collectTags(cv: CVData): TagCount[] {
   const counts = new Map<string, TagCount>()
-  const lists = [...cv.experiences.map((e) => e.tags), ...cv.projects.map((p) => p.stack)]
+  const lists = [...cv.experiences.map((e) => e.tags), ...cv.projects.map((p) => p.stack), ...cv.clients.map((c) => c.tags)]
   for (const list of lists) {
     for (const tag of list) {
       const key = normalizeTag(tag)

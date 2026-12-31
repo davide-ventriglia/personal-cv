@@ -31,8 +31,10 @@ import {
 import { sortExperiencesAsc } from '../../lib/cv'
 import type { CVData, Locale } from '../../types/cv'
 import type { BoxCollider, CircleCollider } from './collision'
+import { clientHue, drawClientLogo } from './detail'
 import { drawFittedLine, font, hex, LabelTexture, roundRect, wrapText, type DrawFn } from './labels'
 import {
+  CLIENT_SPACING,
   DOOR_WIDTH,
   EXPERIENCE_SPACING,
   PROJECT_SPACING,
@@ -59,11 +61,15 @@ export interface Interactable {
   z: number
   /** Max distance between avatar and object center to open it. */
   reach: number
-  /** Root object hit-tested by the pointer raycaster. */
-  hitArea: Object3D
+  /** Objects hit-tested by the pointer raycaster. */
+  hitAreas: Object3D[]
   /** Emissive materials boosted while the object is focused. */
   glow: { material: MeshStandardMaterial; base: number }[]
   focus: number
+  /** In-world board that shows the full details when the object is inspected. */
+  board: Mesh<PlaneGeometry, MeshBasicMaterial>
+  boardSize: { w: number; h: number }
+  accent: number
 }
 
 export interface BuildContext {
@@ -118,6 +124,39 @@ function screen(tex: LabelTexture, w: number, h: number, transparent = false) {
   )
 }
 
+interface InteractableSpec {
+  target: InteractTarget
+  x: number
+  z: number
+  colliderRadius: number
+  hitAreas: Object3D[]
+  glow: MeshStandardMaterial[]
+  board: Mesh<PlaneGeometry, MeshBasicMaterial>
+  boardSize: { w: number; h: number }
+  accent: number
+}
+
+function addInteractable(ctx: BuildContext, spec: InteractableSpec) {
+  ctx.circles.push({ x: spec.x, z: spec.z, r: spec.colliderRadius })
+  for (const area of spec.hitAreas) {
+    area.traverse((o) => {
+      o.userData.interactableIndex = ctx.interactables.length
+    })
+  }
+  ctx.interactables.push({
+    target: spec.target,
+    x: spec.x,
+    z: spec.z,
+    reach: spec.colliderRadius + AVATAR_REACH,
+    hitAreas: spec.hitAreas,
+    glow: spec.glow.map((material) => ({ material, base: material.emissiveIntensity })),
+    focus: 0,
+    board: spec.board,
+    boardSize: spec.boardSize,
+    accent: spec.accent,
+  })
+}
+
 /** Plane lying on the floor, with text running along the screen's horizontal axis. */
 function floorLabel(tex: LabelTexture, w: number, h: number) {
   const m = screen(tex, w, h, true)
@@ -168,30 +207,6 @@ function tileTexture(ctx: BuildContext, color: number, rect: Rect): CanvasTextur
 
 function addBox(ctx: BuildContext, x: number, z: number, w: number, d: number) {
   ctx.boxes.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2 })
-}
-
-function addInteractable(
-  ctx: BuildContext,
-  target: InteractTarget,
-  x: number,
-  z: number,
-  colliderRadius: number,
-  hitArea: Object3D,
-  glow: MeshStandardMaterial[],
-) {
-  ctx.circles.push({ x, z, r: colliderRadius })
-  hitArea.traverse((o) => {
-    o.userData.interactableIndex = ctx.interactables.length
-  })
-  ctx.interactables.push({
-    target,
-    x,
-    z,
-    reach: colliderRadius + AVATAR_REACH,
-    hitArea,
-    glow: glow.map((material) => ({ material, base: material.emissiveIntensity })),
-    focus: 0,
-  })
 }
 
 function floatingCrystal(ctx: BuildContext, geometry: BufferGeometry, color: number, y: number, phase: number) {
@@ -279,8 +294,10 @@ function buildRoomShell(ctx: BuildContext, room: RoomLayout) {
     for (const seg of wallSegments(rect, side, room.doors.includes(side))) buildWall(ctx, seg, WALL_HEIGHT, body, cap)
   }
   if (room.id !== 'hub') {
+    // The title floats above the wall opposite the entrance.
     const title = roomTitle(ctx, room)
-    title.position.set(rect.x, 4.4, rect.z - rect.d / 2 + 0.6)
+    const atSouth = room.doors.includes('north')
+    title.position.set(rect.x, 4.4, atSouth ? rect.z + rect.d / 2 - 0.6 : rect.z - rect.d / 2 + 0.6)
     ctx.root.add(title)
   }
 }
@@ -386,7 +403,17 @@ function buildHub(ctx: BuildContext, layout: WorldLayout) {
 
   group.add(base, slab, board, ring, crystal.mesh)
   ctx.root.add(group)
-  addInteractable(ctx, { kind: 'about' }, mx, mz, 2.1, group, [crystal.material, ring.material as MeshStandardMaterial])
+  addInteractable(ctx, {
+    target: { kind: 'about' },
+    x: mx,
+    z: mz,
+    colliderRadius: 2.1,
+    hitAreas: [group],
+    glow: [crystal.material, ring.material as MeshStandardMaterial],
+    board,
+    boardSize: { w: 3.1, h: 3.5 },
+    accent: color,
+  })
 
   // Spawn pad.
   const pad = new Mesh(
@@ -402,12 +429,14 @@ function buildHub(ctx: BuildContext, layout: WorldLayout) {
     { side: 'west', target: layout.rooms.experience },
     { side: 'east', target: layout.rooms.skills },
     { side: 'north', target: layout.rooms.projects },
+    { side: 'south', target: layout.rooms.clients },
   ]
   for (const { side, target } of doors) {
     const r = hub.rect
-    const horizontal = side === 'north'
+    const horizontal = side === 'north' || side === 'south'
     const edgeX = side === 'west' ? r.x - r.w / 2 + WALL_THICKNESS / 2 : side === 'east' ? r.x + r.w / 2 - WALL_THICKNESS / 2 : r.x
-    const edgeZ = horizontal ? r.z - r.d / 2 + WALL_THICKNESS / 2 : r.z
+    const edgeZ =
+      side === 'north' ? r.z - r.d / 2 + WALL_THICKNESS / 2 : side === 'south' ? r.z + r.d / 2 - WALL_THICKNESS / 2 : r.z
     const pylonMat = std(target.color, { emissive: target.color, emissiveIntensity: 0.45, flat: true })
     for (const s of [-1, 1]) {
       const off = s * (DOOR_WIDTH / 2 + 0.25)
@@ -450,12 +479,12 @@ function buildExperienceRoom(ctx: BuildContext, room: RoomLayout) {
     group.position.set(x, 0, z)
     group.rotation.y = FACE_CAMERA
 
-    const base = mesh(new BoxGeometry(1.8, 0.25, 1.1), baseMat)
+    const base = mesh(new BoxGeometry(2.4, 0.25, 1.1), baseMat)
     base.position.y = 0.125
-    const pillar = mesh(new BoxGeometry(1.55, 2.8, 0.5), pillarMat)
-    pillar.position.y = 0.25 + 1.4
+    const pillar = mesh(new BoxGeometry(2.15, 2.9, 0.5), pillarMat)
+    pillar.position.y = 0.25 + 1.45
 
-    const tex = label(ctx, 384, 600, (g, w, h) => {
+    const tex = label(ctx, 456, 600, (g, w, h) => {
       const { locale, labels } = ctx.state
       g.fillStyle = '#0f172a'
       g.fillRect(0, 0, w, h)
@@ -517,13 +546,23 @@ function buildExperienceRoom(ctx: BuildContext, room: RoomLayout) {
         ty += 38
       }
     })
-    const board = screen(tex, 1.34, 2.1)
-    board.position.set(0, pillar.position.y + 0.1, 0.26)
+    const board = screen(tex, 1.9, 2.5)
+    board.position.set(0, pillar.position.y + 0.05, 0.26)
 
-    const crystal = floatingCrystal(ctx, new OctahedronGeometry(0.3, 0), color, 3.55, i * 1.3)
+    const crystal = floatingCrystal(ctx, new OctahedronGeometry(0.3, 0), color, 3.7, i * 1.3)
     group.add(base, pillar, board, crystal.mesh)
     ctx.root.add(group)
-    addInteractable(ctx, { kind: 'experience', id: exp.id }, x, z, 1.0, group, [crystal.material])
+    addInteractable(ctx, {
+      target: { kind: 'experience', id: exp.id },
+      x,
+      z,
+      colliderRadius: 1.25,
+      hitAreas: [group],
+      glow: [crystal.material],
+      board,
+      boardSize: { w: 1.9, h: 2.5 },
+      accent: color,
+    })
 
     // Timeline node + year engraved on the floor.
     const node = mesh(new CylinderGeometry(0.28, 0.28, 0.06, 20), std(color, { emissive: color, emissiveIntensity: 0.8 }), false)
@@ -631,7 +670,17 @@ function buildSkillLab(ctx: BuildContext, room: RoomLayout) {
     ctx.root.add(group, sign)
     ctx.circles.push({ x: sx, z: sz, r: 0.4 })
 
-    addInteractable(ctx, { kind: 'skills', id: cat.id }, cx, cz, 2.8, group, [crystal.material])
+    addInteractable(ctx, {
+      target: { kind: 'skills', id: cat.id },
+      x: cx,
+      z: cz,
+      colliderRadius: 2.8,
+      hitAreas: [group, sign],
+      glow: [crystal.material],
+      board,
+      boardSize: { w: 3.2, h: 2.4 },
+      accent: color,
+    })
   })
 }
 
@@ -703,7 +752,109 @@ function buildProjectGallery(ctx: BuildContext, room: RoomLayout) {
 
     group.add(plinth, plate, plaque, crystal.mesh, halo)
     ctx.root.add(group)
-    addInteractable(ctx, { kind: 'project', id: project.id }, x, z, 1.0, group, [crystal.material])
+    addInteractable(ctx, {
+      target: { kind: 'project', id: project.id },
+      x,
+      z,
+      colliderRadius: 1.0,
+      hitAreas: [group],
+      glow: [crystal.material],
+      board: plaque,
+      boardSize: { w: 1.16, h: 0.92 },
+      accent: color,
+    })
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Client gallery: one easel per client with a procedural logo.
+// ---------------------------------------------------------------------------
+
+function buildClientGallery(ctx: BuildContext, room: RoomLayout) {
+  const { rect, color } = room
+  const items = ctx.cv.clients
+  const { cols, rows } = projectGrid(items.length)
+  const woodMat = std(0x334155, { roughness: 0.6 })
+
+  items.forEach((client, i) => {
+    const c = i % cols
+    const r = Math.floor(i / cols)
+    const inRow = Math.min(cols, items.length - r * cols)
+    const x = rect.x - ((inRow - 1) / 2) * CLIENT_SPACING.x + c * CLIENT_SPACING.x
+    const z = rect.z - ((rows - 1) / 2) * CLIENT_SPACING.z + r * CLIENT_SPACING.z + 0.4
+    const brand = new Color().setHSL(clientHue(client.name) / 360, 0.7, 0.5).getHex()
+
+    const group = new Group()
+    group.position.set(x, 0, z)
+    group.rotation.y = FACE_CAMERA
+
+    for (const s of [-1, 1]) {
+      const leg = mesh(new BoxGeometry(0.1, 2.6, 0.1), woodMat)
+      leg.position.set(s * 0.8, 1.25, 0)
+      leg.rotation.z = s * -0.06
+      group.add(leg)
+    }
+    const backLeg = mesh(new BoxGeometry(0.1, 2.4, 0.1), woodMat)
+    backLeg.position.set(0, 1.15, -0.45)
+    backLeg.rotation.x = -0.3
+    const shelf = mesh(new BoxGeometry(2.0, 0.08, 0.22), woodMat)
+    shelf.position.set(0, 0.95, 0.06)
+    const frame = mesh(new BoxGeometry(2.12, 1.64, 0.08), std(mix(color, 0x0f172a, 0.6)))
+    frame.position.set(0, 1.83, 0.02)
+
+    const tex = label(ctx, 528, 400, (g, w, h) => {
+      const { locale, labels } = ctx.state
+      g.fillStyle = '#f8fafc'
+      g.fillRect(0, 0, w, h)
+      g.fillStyle = hex(color)
+      g.fillRect(0, h - 14, w, 14)
+      drawClientLogo(g, client, i, 32, 32, 150)
+      g.fillStyle = '#0f172a'
+      g.textBaseline = 'alphabetic'
+      g.font = font(800, 44)
+      let y = 82
+      for (const line of wrapText(g, client.name, w - 230, 2)) {
+        g.fillText(line, 206, y)
+        y += 48
+      }
+      g.fillStyle = hex(mix(color, 0x0f172a, 0.3))
+      g.font = font(600, 28)
+      g.fillText(wrapText(g, client.industry[locale], w - 64, 1)[0], 32, 238)
+      g.fillStyle = '#475569'
+      g.font = font(500, 24)
+      const years = `${client.period.start.slice(0, 4)} – ${client.period.end ? client.period.end.slice(0, 4) : labels.present}`
+      g.fillText(years, 32, 286)
+      g.font = font(500, 21)
+      let ty = 334
+      for (const line of wrapText(g, client.tags.join(' · '), w - 64, 2)) {
+        g.fillText(line, 32, ty)
+        ty += 28
+      }
+    })
+    const board = screen(tex, 1.96, 1.48)
+    board.position.set(0, 1.83, 0.065)
+
+    const crystal = floatingCrystal(ctx, new OctahedronGeometry(0.28, 0), brand, 3.1, i * 0.9)
+    const halo = new Mesh(
+      new RingGeometry(1.25, 1.4, 36),
+      new MeshBasicMaterial({ color, transparent: true, opacity: 0.45, toneMapped: false }),
+    )
+    halo.rotation.x = -Math.PI / 2
+    halo.position.y = 0.02
+
+    group.add(backLeg, shelf, frame, board, crystal.mesh, halo)
+    ctx.root.add(group)
+    addInteractable(ctx, {
+      target: { kind: 'client', id: client.id },
+      x,
+      z,
+      colliderRadius: 1.1,
+      hitAreas: [group],
+      glow: [crystal.material],
+      board,
+      boardSize: { w: 1.96, h: 1.48 },
+      accent: color,
+    })
   })
 }
 
@@ -765,5 +916,6 @@ export function buildWorld(ctx: BuildContext, layout: WorldLayout) {
   buildExperienceRoom(ctx, layout.rooms.experience)
   buildSkillLab(ctx, layout.rooms.skills)
   buildProjectGallery(ctx, layout.rooms.projects)
+  buildClientGallery(ctx, layout.rooms.clients)
   buildBackdrop(ctx, layout)
 }
