@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { LoaderCircle } from 'lucide-react'
 import { Navbar, type ViewMode } from './components/Navbar'
 import StandardView from './components/StandardView'
+import { WorldErrorBoundary } from './components/WorldErrorBoundary'
 import { cv } from './data'
 import { useI18n } from './i18n/context'
 
@@ -50,9 +51,11 @@ export default function App() {
         <StandardView />
       ) : (
         <div className="h-[calc(100dvh-4rem)]">
-          <Suspense fallback={<WorldFallback />}>
-            <WorldView />
-          </Suspense>
+          <WorldErrorBoundary onExit={() => changeView('classic')}>
+            <Suspense fallback={<WorldFallback />}>
+              <WorldView onExit={() => changeView('classic')} />
+            </Suspense>
+          </WorldErrorBoundary>
         </div>
       )}
     </div>

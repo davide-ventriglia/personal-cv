@@ -36,6 +36,16 @@ const it = {
   links: { repo: 'Codice', demo: 'Demo', credential: 'Credenziale' },
   world: {
     loading: 'Caricamento del mondo 3D…',
+    rooms: {
+      hub: 'Hub · Chi sono',
+      experience: 'Esperienze',
+      skills: 'Laboratorio Skill',
+      projects: 'Galleria Progetti',
+    },
+    currentRoom: 'Stanza attuale',
+    moveHint: 'WASD / Frecce per muoverti · Shift per correre · Rotella per lo zoom',
+    webglError: 'Il tuo browser o dispositivo non supporta WebGL: la modalità 3D non è disponibile.',
+    backToClassic: 'Torna alla Vista Classica',
   },
 }
 
@@ -74,6 +84,16 @@ const en: UIStrings = {
   links: { repo: 'Code', demo: 'Demo', credential: 'Credential' },
   world: {
     loading: 'Loading the 3D world…',
+    rooms: {
+      hub: 'Hub · About',
+      experience: 'Experience',
+      skills: 'Skill Lab',
+      projects: 'Project Gallery',
+    },
+    currentRoom: 'Current room',
+    moveHint: 'WASD / Arrows to move · Shift to run · Mouse wheel to zoom',
+    webglError: 'Your browser or device does not support WebGL, so the 3D mode is unavailable.',
+    backToClassic: 'Back to Classic View',
   },
 }
 

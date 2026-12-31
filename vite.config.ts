@@ -8,4 +8,8 @@ export default defineConfig({
   // set VITE_BASE (e.g. "/personal-cv/") to force an absolute base instead.
   base: process.env.VITE_BASE || './',
   plugins: [react(), tailwindcss()],
+  build: {
+    // The Three.js chunk is intentionally large and only loaded on demand by the 3D view.
+    chunkSizeWarningLimit: 700,
+  },
 })
