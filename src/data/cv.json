@@ -1,0 +1,250 @@
+{
+  "profile": {
+    "name": "Alex Moretti",
+    "role": {
+      "it": "Senior Full-Stack Engineer",
+      "en": "Senior Full-Stack Engineer"
+    },
+    "bio": {
+      "it": "Ingegnere software con 8+ anni di esperienza nella progettazione di prodotti web scalabili. Mi muovo con naturalezza tra frontend in React/TypeScript, servizi backend in Node.js e Go e infrastruttura cloud. Amo i design system, la developer experience e i team che rilasciano spesso.",
+      "en": "Software engineer with 8+ years of experience building scalable web products. Comfortable across React/TypeScript frontends, Node.js and Go backend services and cloud infrastructure. I care about design systems, developer experience and teams that ship often."
+    },
+    "location": {
+      "it": "Milano, Italia · Remoto",
+      "en": "Milan, Italy · Remote"
+    },
+    "email": "alex.moretti@example.com",
+    "socials": [
+      { "kind": "github", "label": "github.com/alexmoretti", "url": "https://github.com/alexmoretti" },
+      { "kind": "linkedin", "label": "linkedin.com/in/alexmoretti", "url": "https://www.linkedin.com/in/alexmoretti" },
+      { "kind": "website", "label": "alexmoretti.dev", "url": "https://alexmoretti.dev" }
+    ]
+  },
+  "experiences": [
+    {
+      "id": "nimbus",
+      "company": "Nimbus Payments",
+      "role": { "it": "Senior Full-Stack Engineer", "en": "Senior Full-Stack Engineer" },
+      "location": { "it": "Milano · Ibrido", "en": "Milan · Hybrid" },
+      "period": { "start": "2022-03", "end": null },
+      "description": {
+        "it": "Guido lo sviluppo della dashboard merchant e delle API di riconciliazione per una fintech B2B con oltre 12.000 clienti attivi.",
+        "en": "Leading development of the merchant dashboard and reconciliation APIs for a B2B fintech serving 12,000+ active customers."
+      },
+      "highlights": {
+        "it": [
+          "Migrata la dashboard da una SPA legacy a React + TypeScript, riducendo il tempo di caricamento del 45%.",
+          "Progettato un servizio di riconciliazione in Go che elabora 3M+ transazioni al giorno.",
+          "Introdotto un design system condiviso usato da 4 team prodotto."
+        ],
+        "en": [
+          "Migrated the dashboard from a legacy SPA to React + TypeScript, cutting load time by 45%.",
+          "Designed a Go reconciliation service processing 3M+ transactions per day.",
+          "Introduced a shared design system adopted by 4 product teams."
+        ]
+      },
+      "tags": ["TypeScript", "React", "Go", "PostgreSQL", "Kubernetes", "AWS"]
+    },
+    {
+      "id": "orbital",
+      "company": "Orbital Labs",
+      "role": { "it": "Full-Stack Developer", "en": "Full-Stack Developer" },
+      "location": { "it": "Torino · Remoto", "en": "Turin · Remote" },
+      "period": { "start": "2019-06", "end": "2022-02" },
+      "description": {
+        "it": "Sviluppo di una piattaforma SaaS di monitoraggio IoT per l'industria manifatturiera, dal firmware gateway alla UI real-time.",
+        "en": "Built an IoT monitoring SaaS platform for manufacturing, from gateway integrations to the real-time UI."
+      },
+      "highlights": {
+        "it": [
+          "Realizzate dashboard real-time con WebSocket e visualizzazioni WebGL per migliaia di sensori.",
+          "Containerizzati 20+ microservizi con Docker e pipeline CI/CD su GitHub Actions.",
+          "Ridotti i costi cloud del 30% con autoscaling e ottimizzazione delle query."
+        ],
+        "en": [
+          "Delivered real-time dashboards with WebSockets and WebGL visualisations for thousands of sensors.",
+          "Containerised 20+ microservices with Docker and GitHub Actions CI/CD pipelines.",
+          "Reduced cloud costs by 30% through autoscaling and query optimisation."
+        ]
+      },
+      "tags": ["TypeScript", "Node.js", "Docker", "Three.js", "MongoDB", "GitHub Actions"]
+    },
+    {
+      "id": "pixelforge",
+      "company": "PixelForge Studio",
+      "role": { "it": "Frontend Developer", "en": "Frontend Developer" },
+      "location": { "it": "Bologna", "en": "Bologna" },
+      "period": { "start": "2017-09", "end": "2019-05" },
+      "description": {
+        "it": "Agenzia digitale: siti e web app per clienti retail ed editoriali, con forte attenzione a performance e accessibilità.",
+        "en": "Digital agency: websites and web apps for retail and publishing clients, with a strong focus on performance and accessibility."
+      },
+      "highlights": {
+        "it": [
+          "Sviluppate 15+ web app responsive in React e Vue.",
+          "Portato il punteggio Lighthouse medio dei progetti da 62 a 95.",
+          "Introdotti test end-to-end con Cypress nel flusso di consegna."
+        ],
+        "en": [
+          "Shipped 15+ responsive web apps in React and Vue.",
+          "Raised the average Lighthouse score of client projects from 62 to 95.",
+          "Introduced Cypress end-to-end testing into the delivery workflow."
+        ]
+      },
+      "tags": ["JavaScript", "React", "Vue", "Sass", "Cypress"]
+    },
+    {
+      "id": "unibo-lab",
+      "company": "Università di Bologna — Dip. Informatica",
+      "role": { "it": "Research Assistant", "en": "Research Assistant" },
+      "location": { "it": "Bologna", "en": "Bologna" },
+      "period": { "start": "2016-10", "end": "2017-08" },
+      "description": {
+        "it": "Assistente di ricerca nel laboratorio di sistemi distribuiti, con focus su strumenti di analisi dei dati.",
+        "en": "Research assistant in the distributed systems lab, focusing on data analysis tooling."
+      },
+      "highlights": {
+        "it": [
+          "Sviluppata una pipeline Python per l'analisi di log di cluster su larga scala.",
+          "Co-autore di un paper presentato a una conferenza internazionale."
+        ],
+        "en": [
+          "Built a Python pipeline for analysing large-scale cluster logs.",
+          "Co-authored a paper presented at an international conference."
+        ]
+      },
+      "tags": ["Python", "Docker", "PostgreSQL"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "frontend",
+      "name": { "it": "Frontend", "en": "Frontend" },
+      "skills": [
+        { "name": "TypeScript", "level": 5, "years": 7 },
+        { "name": "React", "level": 5, "years": 7 },
+        { "name": "Vue", "level": 3, "years": 2 },
+        { "name": "Three.js", "level": 3, "years": 3 },
+        { "name": "Tailwind CSS", "level": 4, "years": 4 }
+      ]
+    },
+    {
+      "id": "backend",
+      "name": { "it": "Backend", "en": "Backend" },
+      "skills": [
+        { "name": "Node.js", "level": 5, "years": 6 },
+        { "name": "Go", "level": 4, "years": 3 },
+        { "name": "Python", "level": 3, "years": 4 },
+        { "name": "PostgreSQL", "level": 4, "years": 6 },
+        { "name": "MongoDB", "level": 3, "years": 3 }
+      ]
+    },
+    {
+      "id": "devops",
+      "name": { "it": "Cloud & DevOps", "en": "Cloud & DevOps" },
+      "skills": [
+        { "name": "Docker", "level": 5, "years": 6 },
+        { "name": "Kubernetes", "level": 4, "years": 3 },
+        { "name": "AWS", "level": 4, "years": 4 },
+        { "name": "GitHub Actions", "level": 4, "years": 4 },
+        { "name": "Terraform", "level": 3, "years": 2 }
+      ]
+    },
+    {
+      "id": "practices",
+      "name": { "it": "Metodologie", "en": "Practices" },
+      "skills": [
+        { "name": "Design Systems", "level": 4, "years": 4 },
+        { "name": "Testing (Vitest, Cypress)", "level": 4, "years": 5 },
+        { "name": "Agile / Scrum", "level": 4, "years": 7 },
+        { "name": "Mentoring", "level": 4, "years": 3 }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "ledgerlite",
+      "title": "LedgerLite",
+      "year": 2024,
+      "description": {
+        "it": "Libreria open source per la riconciliazione di estratti conto, con parser pluggabili e CLI. 1.2k stelle su GitHub.",
+        "en": "Open-source library for bank statement reconciliation with pluggable parsers and a CLI. 1.2k GitHub stars."
+      },
+      "stack": ["Go", "PostgreSQL", "Docker", "GitHub Actions"],
+      "repoUrl": "https://github.com/alexmoretti/ledgerlite"
+    },
+    {
+      "id": "voxel-city",
+      "title": "Voxel City",
+      "year": 2023,
+      "description": {
+        "it": "Generatore procedurale di città voxel nel browser, con illuminazione dinamica ed esportazione in glTF.",
+        "en": "In-browser procedural voxel city generator with dynamic lighting and glTF export."
+      },
+      "stack": ["TypeScript", "Three.js", "Vite", "Web Workers"],
+      "repoUrl": "https://github.com/alexmoretti/voxel-city",
+      "demoUrl": "https://alexmoretti.dev/voxel-city"
+    },
+    {
+      "id": "kubepulse",
+      "title": "KubePulse",
+      "year": 2022,
+      "description": {
+        "it": "Dashboard leggera per monitorare lo stato di cluster Kubernetes multi-tenant, con alert su Slack.",
+        "en": "Lightweight dashboard to monitor multi-tenant Kubernetes clusters, with Slack alerting."
+      },
+      "stack": ["React", "TypeScript", "Node.js", "Kubernetes"],
+      "repoUrl": "https://github.com/alexmoretti/kubepulse"
+    },
+    {
+      "id": "readable",
+      "title": "Readable",
+      "year": 2021,
+      "description": {
+        "it": "Estensione browser che semplifica le pagine web per la lettura con dislessia, usata da 8.000+ utenti.",
+        "en": "Browser extension that simplifies web pages for dyslexic readers, used by 8,000+ people."
+      },
+      "stack": ["TypeScript", "React", "Tailwind CSS"],
+      "demoUrl": "https://alexmoretti.dev/readable"
+    }
+  ],
+  "education": [
+    {
+      "id": "msc",
+      "institution": "Università di Bologna",
+      "degree": { "it": "Laurea Magistrale in Informatica", "en": "MSc in Computer Science" },
+      "period": { "start": "2014-09", "end": "2016-10" },
+      "description": {
+        "it": "Tesi sui sistemi distribuiti fault-tolerant. 110/110 e lode.",
+        "en": "Thesis on fault-tolerant distributed systems. 110/110 cum laude."
+      }
+    },
+    {
+      "id": "bsc",
+      "institution": "Università di Bologna",
+      "degree": { "it": "Laurea Triennale in Informatica", "en": "BSc in Computer Science" },
+      "period": { "start": "2011-09", "end": "2014-07" }
+    }
+  ],
+  "certifications": [
+    {
+      "id": "aws-saa",
+      "name": "AWS Certified Solutions Architect – Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2023-05",
+      "url": "https://aws.amazon.com/certification/"
+    },
+    {
+      "id": "cka",
+      "name": "Certified Kubernetes Administrator (CKA)",
+      "issuer": "CNCF",
+      "date": "2022-11"
+    },
+    {
+      "id": "pro-scrum",
+      "name": "Professional Scrum Master I",
+      "issuer": "Scrum.org",
+      "date": "2020-02"
+    }
+  ]
+}
