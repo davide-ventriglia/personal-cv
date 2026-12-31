@@ -39,3 +39,27 @@ npm run lint      # oxlint
 
 Use **Download / Print PDF** in the Classic View (or `Ctrl+P`) and choose "Save as PDF".
 Dedicated `@media print` styles hide the navigation and filter and lay the CV out on A4.
+
+## 3D world
+
+The world is generated procedurally from `cv.json` (no external models): a central **Hub** with the
+welcome monolith (profile, bio, contacts, education, certifications), the **Experience** room with one
+terminal per job in chronological order, the **Skill Lab** with one platform per skill category
+(block height = level) and the **Project Gallery** with one pedestal per project. Room sizes grow with the data.
+
+- Move with **WASD / arrows** (Shift to run), zoom with the mouse wheel.
+- Walk close to an object and press **E**, or click/tap any object, to open its details panel.
+- Use **Quick teleport** (top right) to jump between rooms.
+- On touch devices and small screens an on-screen arrow pad replaces the keyboard.
+
+Three.js lives in a vanilla TypeScript engine ([`src/world/engine`](src/world/engine)) mounted by
+[`WorldView`](src/world/WorldView.tsx), which is loaded with `React.lazy` so the Classic View never downloads it.
+Leaving the 3D view disposes geometries, materials, textures, listeners and the WebGL renderer.
+
+## Deploy (GitHub Pages)
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) lints, builds and publishes `dist/` on every push to `main`.
+One-time setup: in the repository **Settings → Pages**, set **Source** to **GitHub Actions**.
+
+`vite.config.ts` uses a relative `base` (`./`), which works for both `<user>.github.io` and
+`<user>.github.io/<repo>/`. Set the `VITE_BASE` environment variable at build time to force an absolute base.

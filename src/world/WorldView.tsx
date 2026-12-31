@@ -1,14 +1,15 @@
-import { Keyboard, MapPin } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { WorldUnavailable } from '../components/WorldUnavailable'
 import { cv } from '../data'
 import { useI18n } from '../i18n/context'
-import type { RoomId, WorldLabels } from './engine/types'
+import { useMediaQuery } from '../lib/useMediaQuery'
+import { DetailPanel } from './DetailPanel'
+import type { InteractTarget, MoveDir, RoomId, WorldLabels } from './engine/types'
 import { WorldEngine } from './engine/WorldEngine'
+import { ControlsLegend, DPad, InteractPrompt, MobileNotice, RoomBadge, TeleportBar } from './Hud'
+import { targetTitle } from './targets'
 
-interface WorldViewProps {
-  onExit: () => void
-}
+const NOTICE_KEY = 'cv-world-notice-dismissed'
 
 function isWebGLAvailable(): boolean {
   try {
@@ -21,12 +22,24 @@ function isWebGLAvailable(): boolean {
   }
 }
 
+interface WorldViewProps {
+  onExit: () => void
+}
+
 export default function WorldView({ onExit }: WorldViewProps) {
-  const { t, locale } = useI18n()
+  const { t, l, locale } = useI18n()
+  const rootRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const engineRef = useRef<WorldEngine | null>(null)
   const [supported] = useState(isWebGLAvailable)
   const [room, setRoom] = useState<RoomId>('hub')
+  const [focus, setFocus] = useState<InteractTarget | null>(null)
+  const [open, setOpen] = useState<InteractTarget | null>(null)
+  const [noticeVisible, setNoticeVisible] = useState(() => sessionStorage.getItem(NOTICE_KEY) !== '1')
+  const touch = useMediaQuery('(pointer: coarse)')
+  const small = useMediaQuery('(max-width: 767px)')
+  // Touch devices and very small screens get on-screen arrows instead of the keyboard legend.
+  const compact = touch || small
 
   const labels = useMemo<WorldLabels>(
     () => ({ rooms: t.world.rooms, present: t.present, years: t.years }),
@@ -45,7 +58,7 @@ export default function WorldView({ onExit }: WorldViewProps) {
     const engine = new WorldEngine(container, {
       cv,
       ...latest.current,
-      callbacks: { onRoomChange: setRoom },
+      callbacks: { onRoomChange: setRoom, onFocusChange: setFocus, onInteract: setOpen },
     })
     engineRef.current = engine
     return () => {
@@ -54,22 +67,71 @@ export default function WorldView({ onExit }: WorldViewProps) {
     }
   }, [supported])
 
+  // Freeze avatar controls while the detail panel is open.
+  useEffect(() => {
+    engineRef.current?.setInputEnabled(open === null)
+  }, [open])
+
+  const closePanel = useCallback(() => {
+    setOpen(null)
+    rootRef.current?.focus()
+  }, [])
+
+  const teleport = useCallback((target: RoomId) => {
+    setOpen(null)
+    engineRef.current?.teleport(target)
+  }, [])
+
+  const virtualInput = useCallback((dir: MoveDir, pressed: boolean) => {
+    engineRef.current?.setVirtualInput(dir, pressed)
+  }, [])
+
+  const dismissNotice = () => {
+    sessionStorage.setItem(NOTICE_KEY, '1')
+    setNoticeVisible(false)
+  }
+
   if (!supported) return <WorldUnavailable onExit={onExit} />
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#0b1120] select-none">
+    <div ref={rootRef} tabIndex={-1} className="relative h-full w-full overflow-hidden bg-[#0b1120] outline-none select-none">
       <div ref={containerRef} className="absolute inset-0" />
 
-      <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2 rounded-lg bg-slate-900/80 px-3 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur">
-        <MapPin className="size-4 text-teal-300" aria-hidden="true" />
-        <span className="sr-only">{t.world.currentRoom}:</span>
-        <span aria-live="polite">{t.world.rooms[room]}</span>
+      <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-col items-start gap-2">
+          <RoomBadge room={room} />
+          {noticeVisible && compact && (
+            <div className="pointer-events-auto max-w-sm">
+              <MobileNotice onDismiss={dismissNotice} />
+            </div>
+          )}
+        </div>
+        <div className="pointer-events-auto">
+          <TeleportBar room={room} onTeleport={teleport} />
+        </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-3 left-3 hidden items-center gap-2 rounded-lg bg-slate-900/80 px-3 py-2 text-xs text-slate-200 backdrop-blur sm:flex">
-        <Keyboard className="size-4 text-teal-300" aria-hidden="true" />
-        {t.world.moveHint}
-      </div>
+      {!compact && (
+        <div className="absolute bottom-3 left-3">
+          <ControlsLegend />
+        </div>
+      )}
+
+      {compact && (
+        <div className="absolute bottom-4 left-4">
+          <DPad onInput={virtualInput} />
+        </div>
+      )}
+
+      {focus && !open && (
+        <div
+          className={`absolute left-1/2 -translate-x-1/2 ${compact ? 'bottom-52' : 'bottom-6'} flex justify-center`}
+        >
+          <InteractPrompt title={targetTitle(cv, focus, l)} touch={compact} onOpen={() => setOpen(focus)} />
+        </div>
+      )}
+
+      {open && <DetailPanel target={open} onClose={closePanel} />}
     </div>
   )
 }

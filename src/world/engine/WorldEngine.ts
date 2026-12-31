@@ -9,10 +9,12 @@ import {
   Object3D,
   OrthographicCamera,
   PCFShadowMap,
+  Raycaster,
   Scene,
   SRGBColorSpace,
   Texture,
   Timer,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three'
@@ -32,6 +34,9 @@ const CAMERA_OFFSET = new Vector3(1, 1.2, 1).normalize().multiplyScalar(60)
 const SUN_OFFSET = new Vector3(-10, 20, 7)
 const MIN_HALF_HEIGHT = 9.5
 const MIN_HALF_WIDTH = 7.5
+/** A pointer press counts as a click/tap only if it barely moved and was short. */
+const CLICK_MAX_MOVE = 8
+const CLICK_MAX_MS = 500
 
 // Screen-space movement mapped onto the ground plane as seen by the isometric camera.
 const SCREEN_UP = new Vector3(-1, 0, -1).normalize()
@@ -63,9 +68,15 @@ export class WorldEngine {
   private readonly cameraFocus = new Vector3()
   private readonly pos: { x: number; z: number }
   private readonly move = new Vector3()
+  private readonly raycaster = new Raycaster()
+  private readonly pointer = new Vector2()
+  private readonly hitAreas: Object3D[]
   private callbacks: WorldCallbacks
   private currentRoom: RoomId | null = null
   private focused: Interactable | null = null
+  private hovered: Interactable | null = null
+  private pointerDirty = false
+  private pointerDown: { x: number; y: number; t: number } | null = null
   private zoom = 1
   private disposed = false
 
@@ -105,6 +116,7 @@ export class WorldEngine {
       anisotropy: this.renderer.capabilities.getMaxAnisotropy(),
     }
     buildWorld(this.ctx, this.layout)
+    this.hitAreas = this.ctx.interactables.map((it) => it.hitArea)
     this.scene.add(root, this.avatar.root)
 
     this.pos = { ...this.layout.spawn }
@@ -114,6 +126,10 @@ export class WorldEngine {
 
     this.input = new Input(() => this.interact())
     canvas.addEventListener('wheel', this.onWheel, { passive: false })
+    canvas.addEventListener('pointermove', this.onPointerMove)
+    canvas.addEventListener('pointerdown', this.onPointerDown)
+    canvas.addEventListener('pointerup', this.onPointerUp)
+    canvas.addEventListener('pointerleave', this.onPointerLeave)
 
     this.resizeObserver = new ResizeObserver(() => this.resize())
     this.resizeObserver.observe(container)
@@ -139,7 +155,10 @@ export class WorldEngine {
   /** Enables/disables avatar controls (e.g. while a React modal is open). */
   setInputEnabled(enabled: boolean) {
     this.input.enabled = enabled
-    if (!enabled) this.input.reset()
+    if (!enabled) {
+      this.input.reset()
+      this.setHovered(null)
+    }
   }
 
   setVirtualInput(dir: MoveDir, pressed: boolean) {
@@ -175,7 +194,12 @@ export class WorldEngine {
     this.input.dispose()
     this.resizeObserver.disconnect()
     this.timer.dispose()
-    this.renderer.domElement.removeEventListener('wheel', this.onWheel)
+    const canvas = this.renderer.domElement
+    canvas.removeEventListener('wheel', this.onWheel)
+    canvas.removeEventListener('pointermove', this.onPointerMove)
+    canvas.removeEventListener('pointerdown', this.onPointerDown)
+    canvas.removeEventListener('pointerup', this.onPointerUp)
+    canvas.removeEventListener('pointerleave', this.onPointerLeave)
 
     const textures = new Set<Texture>(this.ctx.textures)
     this.scene.traverse((obj: Object3D) => {
@@ -239,6 +263,54 @@ export class WorldEngine {
     this.camera.updateProjectionMatrix()
   }
 
+  private setPointer(e: PointerEvent) {
+    const rect = this.renderer.domElement.getBoundingClientRect()
+    this.pointer.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1)
+  }
+
+  /** Interactive object under the pointer, if any. */
+  private pick(): Interactable | null {
+    this.raycaster.setFromCamera(this.pointer, this.camera)
+    for (const hit of this.raycaster.intersectObjects(this.hitAreas, true)) {
+      const index = hit.object.userData.interactableIndex as number | undefined
+      if (index !== undefined) return this.ctx.interactables[index]
+    }
+    return null
+  }
+
+  private onPointerMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    this.setPointer(e)
+    this.pointerDirty = true
+  }
+
+  private onPointerDown = (e: PointerEvent) => {
+    this.pointerDown = { x: e.clientX, y: e.clientY, t: performance.now() }
+  }
+
+  private onPointerUp = (e: PointerEvent) => {
+    const down = this.pointerDown
+    this.pointerDown = null
+    if (!down || !this.input.enabled) return
+    const isClick =
+      Math.hypot(e.clientX - down.x, e.clientY - down.y) < CLICK_MAX_MOVE && performance.now() - down.t < CLICK_MAX_MS
+    if (!isClick) return
+    this.setPointer(e)
+    const hit = this.pick()
+    if (hit) this.callbacks.onInteract?.(hit.target)
+  }
+
+  private onPointerLeave = () => {
+    this.pointerDirty = false
+    this.setHovered(null)
+  }
+
+  private setHovered(it: Interactable | null) {
+    if (it === this.hovered) return
+    this.hovered = it
+    this.renderer.domElement.style.cursor = it ? 'pointer' : ''
+  }
+
   private tick = (time: number) => {
     this.timer.update(time)
     const dt = Math.min(this.timer.getDelta(), 1 / 20)
@@ -292,9 +364,14 @@ export class WorldEngine {
       this.focused = best
       this.callbacks.onFocusChange?.(best ? best.target : null)
     }
+    if (this.pointerDirty) {
+      this.pointerDirty = false
+      this.setHovered(this.input.enabled ? this.pick() : null)
+    }
     const k = Math.min(1, dt * 8)
     for (const it of this.ctx.interactables) {
-      it.focus += ((it === best ? 1 : 0) - it.focus) * k
+      const active = it === best || it === this.hovered
+      it.focus += ((active ? 1 : 0) - it.focus) * k
       for (const g of it.glow) g.material.emissiveIntensity = g.base + it.focus * 1.6
     }
   }
